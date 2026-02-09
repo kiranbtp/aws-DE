@@ -1,0 +1,60 @@
+1)what transformation did you in your project?
+
+“In my projects, I worked on data cleaning, standardization, enrichment, aggregation, and business-rule transformations using PySpark and SQL.”
+“For data cleaning, I removed duplicate records, handled null values, and filtered invalid data.
+For standardization, I converted date formats, normalized text fields, and standardized codes coming from different source systems.
+For enrichment, I joined multiple datasets like customer, transaction, and loan data to create analytics-ready datasets.
+I also performed aggregations such as daily and monthly summaries for reporting.
+Finally, I applied business logic transformations, like credit-risk categorization and overdue flags, and transformed raw data into fact and dimension tables.”
+
+2)how to handle null values?
+
+“I handled nulls based on business requirements and data criticality.
+First, I analyzed which columns were mandatory and which were optional.
+For critical fields, I either filtered out records or replaced nulls with default values after business confirmation.
+For non-critical fields, I used imputation techniques, such as replacing nulls with 0, ‘Unknown’, or the latest available value.
+I also implemented null checks and validations to ensure data quality before loading data into curated tables.”
+
+3)your pipeline is failed, what you will do?
+
+“First, I check where and why the pipeline failed by reviewing logs in Glue, EMR, or Airflow.
+Identify the failure point
+Analyze logs and error messages
+Validate input data
+“In my finance project, a pipeline failed due to unexpected null values from an API.
+I identified the issue through Airflow logs, updated the PySpark logic to handle nulls using default values, reprocessed the data, and added schema validation checks to prevent future failures.”
+
+
+4)End-to-End Data Pipeline Architecture
+
+“My end-to-end pipeline starts with on-prem and API data sources, ingested into S3 using Glue and Lambda.
+Data is transformed using PySpark on Glue/EMR, orchestrated with Airflow and Step Functions, validated for quality, and finally delivered as analytics-ready datasets to RDS and BI tools like Power BI and Tableau.”
+
+I implement retry logic in Step Functions / Airflow, enable dead-letter queues for failed events, maintain detailed logs in CloudWatch, and send alerts through SNS or Slack.
+
+
+
+5)If you haven’t directly used Iceberg/HDFS, say this smartly:
+
+“I haven’t worked hands-on with Iceberg yet, but I’ve worked with distributed data processing on EMR and understand Hadoop ecosystem concepts. I’m actively learning Iceberg and similar table formats.”
+
+6)How do you implement schema checks?
+
+“Schema checks validate column structure, data types, and constraints before loading data.
+We implement them using metadata comparison, ETL validations, database constraints, or a schema registry.”
+
+7)Do you have experience with Iceberg?
+
+I haven’t worked hands-on with Iceberg in production yet, but I understand its core concepts.
+Iceberg is a table format designed for large analytical datasets, and it provides ACID transactions, schema evolution, and partition pruning.
+In my projects, I’ve mainly worked with Spark and structured data, and I’m currently learning Iceberg as it’s widely used in modern data platforms.
+
+Have you used HDFS?”
+
+I have basic exposure to HDFS.
+I understand how data is stored in a distributed way across multiple nodes and how Spark reads and writes data to HDFS.
+My main focus has been on Spark-based processing rather than deep HDFS administration.
+
+
+PySpark architecture follows a distributed computing model that allows large-scale data processing across multiple machines. At the center of the architecture is the Driver Program, which runs on the master node and is responsible for maintaining the SparkSession, building the logical execution plan, and coordinating the overall execution. When the user triggers an action such as show(), count(), or collect(), the driver creates a Job. This job is then divided into multiple Stages, which are separated based on shuffle boundaries. Narrow transformations like filter, select, and withColumn are pipelined into the same stage, while wide transformations such as groupBy, join, orderBy, or distinct require data to be redistributed across nodes, creating new stages.
+Each stage is further broken down into many Tasks, where each task processes a single data partition. Tasks are the smallest unit of work in PySpark. These tasks are sent to Executors, which are long-running JVM processes launched on Worker Nodes in the Spark Cluster. Executors are responsible for executing tasks, 
